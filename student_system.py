@@ -5,43 +5,117 @@ students = [
     {"name": "Magdalena Andersson", "age": 50,  "email": "magdalena.andersson@yh.nackademin.se", "student_id": 11234, "grades": {"Pythonprogrammering 1": 1, "Webbramverk inom python": 5}},
 ]
 
-# Is this even right? Playing with thoughts..
-student_name = students [0]
-student_email = students [1]
-student_age = students [2]
-student_id = students [3]
-#student_grades = students[4]
+# Main menu ~ Duuh.. 
+def main_menu():
+    print(
+"""
+--------------------------------------------------
+Menu choices:
+--------------------------------------------------
+Press [q] to Exit.
+Press [0] to list all students from the registry.
+Press [1] to add a student to the registry.
+Press [2] to remove a student from the registry.
+--------------------------------------------------
+""")
 
 
-# Define? menu
-def menu():
-    print("[0] - List all students from the registry")
-    print("[1] - Add a student to the registry")
-    print("[2] - Remove a student from the registry")
-    print("[q] - Exit")
+# Menu for looking up student information
+def student_menu(students):
+    print(
+"""
+--------------------------------------------------
+Student in registry:
+--------------------------------------------------
+""")
+    for i, student in enumerate(students): # Creates an index for the students
+        print(f"[{i}]: Name: {student['name']} - Student_ID: {student['student_id']}") # Prints out student name and ID, also shows their dictionary index
 
-# Prints message before menu appears. Is \n PEP 8? - #lookitup
-print("Hello and welcome to the student portal.")
-print("Please one of choose the following options:\n")
+    user_choice = input(
+"""
+What would you like to do:
+Select student [number] to veiw student details.
+[q] Go back.
+""")
+    if user_choice == "q":
+        return None # Returns to main loop [FIX MORE THERE!]
+# <<<<<<<<<<<<<<<<<HOW TO CHANGE THIS SO IT ONLY SHOWS NAME/ID - BUILD WHILE LOOP HERE? MULTIPLE USERCHOICES INCOMING>>>>>>>>>>>>>>>>>>>>>>>>>
+    if user_choice.isdigit(): # Checks if user input is between 0-9
+        index = int(user_choice) 
+        if 0 <= index < len(students): # Checks if user input is within the range of student list
+            student = students[index]
+            print("Viewing student:")
+            print(f"Viewing student: {student['name']}")
+            print(f"ID: {student['student_id']}")
+        else:
+            print("Invalid student number")
+    else:
+        return None # Returns to main loop [FIX MORE THERE!]
 
-# Prints menu
-menu()
-# Howto take both int input and string input (q)?
-userinput = int(input())
-# Check type of userinput
-print(type(userinput))
+
+# Menu for adding students to students dictionary - UNDER CONSTRUCTION
+def add_menu():
+    pass
+
+# Menu for adding students to students dictionary - UNDER CONSTRUCTION
+def remove_student_menu():
+    pass
 
 
-# Frankenstein under construction - don't judge (",)
-'''while userinput != q:
-    if userinput == 1:
-        print(students[0], [5], [10], [15])
-    elif userinput == 2:
-        print("how do i do this part?")
-    else: 
-        print("Invalid option")
-        break
-    #expect vaule_error:
-    #    print("Invalid input, please try again.")'''
+print("\nWelcome to the student portal")
 
-# Todays lesson - practice more before writing code you don't know shit about, fool.
+while True:
+    # Print main menu (SHOWS AFTER SHOWING STUDENTS ---- FIX THIS)
+    main_menu()   # Should it be here? 
+    user_choice = input("Please select from the choices above: ")
+
+    # Catch all inputs that's not in menu choices
+    if user_choice not in ["0", "1", "2", "q"]:
+        print("Invalid input")                         # FIX THIS - HOW? 
+        continue
+    
+    # Enter student menu
+    elif user_choice == "0":
+        student_menu(students)
+        
+
+        # DONT REMOVE TO REMEBER
+        # print("Students in registry:")
+        # for student in (students):
+        #     print(f"Name: {student['name']} Student_ID: {student['student_id']}")
+
+
+
+
+
+    # elif user_choice == "1":
+    #     pass
+
+    # elif user_choice == "2":
+    #     pass
+
+    # else:
+    #     print("Program shutting down.")
+    #     break
+
+
+
+# RIP THIS CODE - DIDN'T READ INSTRUCTIONS CLEAR  !!!!!!!! DO NOT REMOVE !!!!!!!!!!! 
+"""
+    if user_choice == "q":
+        return None # Returns to main loop [FIX MORE THERE!] --------- FIX SO IT DON'T RETURN NONE IN TERMINAL.. (HOW?)
+
+    if user_choice.isdigit(): # Checks if user input is between 0-9
+        index = int(user_choice) 
+        if 0 <= index < len(students): # Checks if user input is within the range of student list
+            student = students[index]
+            print(f"Viewing student: {student['name']}")
+            print(f"Email: {student['email']}")
+            print(f"Age: {student['age']}")
+            print(f"ID: {student['student_id']}")
+            for orientation, grade in student['grades'].items():
+                print(f"Oriantaion: {orientation}")
+        else:
+            print("Invalid student number")
+    else:
+        return None # Returns to main loop [FIX MORE THERE!]"""
