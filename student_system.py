@@ -5,7 +5,7 @@ students = [
     {"name": "Magdalena Andersson", "age": 50,  "email": "magdalena.andersson@yh.nackademin.se", "student_id": 11234, "grades": {"Pythonprogrammering 1": 1, "Webbramverk inom python": 5}},
 ]
 
-#students = dict(students, ) # Creates a new dictionary from students and new key-value pairs can now be added - is this right?
+#students = dict(students, ) # Creates a new dictionary from students and new key-value pairs can now be added - is this right? - NO - ERASE THOUGHT?
 
 
 # Main menu ~ Duuh.. 
@@ -90,8 +90,6 @@ Select choice:
             print("Invalid input - please select from the choices above") # Basic error handling (FIX?)
 
 
-
-
     #while true loop
     #show students
     #show menu
@@ -105,11 +103,65 @@ Select choice:
 
 
 
-# Menu for adding students to students dictionary - UNDER CONSTRUCTION
-# def add_menu():
-#     print("To add student please presse  ")
-#     print("Please enter all the information about student: 'name', 'email', 'age', 'student_id(5 numbers)', 'grades:('course and grade')('course and grade'))'") # {"Pythonprogrammering 1": 1, "Databasteknik": 4}}
 
+# Menu for adding students to students dictionary - UNDER CONSTRUCTION
+def add_menu(students):
+    while True:
+        user_input = input("""
+---------------------------------------
+Menu for adding student to registry.
+---------------------------------------
+Press 'q' to go return to main menu.
+Or press '0' to add student: 
+---------------------------------------
+""")
+
+        if user_input == "q":
+            print("Returning to main menu.")
+            return None
+
+        elif user_input == "0":
+            print("Enter the following information about student: ")
+            name = input('Enter name: ') # Stores name in variable
+            email = input('Enter email: ')                # FIX SO ATLEAST @ /. COM/SE etc is valid
+            age = int(input('Enter age: '))               # CAUSES ValueError: invalid literal for int() with base 10: 'sf' if int not entered - FIX THIS!
+            student_id = int(input('Enter student ID: ')) # CAUSES ValueError: invalid literal for int() with base 10: 'sf' if int not entered - FIX THIS!
+            print("Please input numbers")
+            grades = input('Enter course, then grades: ') # HOW DO I FIX THIS!?!?!?!?!?!?!?!?!?!!?!?!?!?!?!?!?!?!?!!?!?!?!?!?!?!?!?!?!
+    
+            new_student = { # Creates a new dictionary
+                "name": name, # Key gets assigned from previous variable
+                "email": email,
+                "age": age,
+                "student_id": student_id,
+                "grades": grades # ----------------- FIX THIS ---------------------- HOW? CAUSES ERROR WHEN PRITING OUT STUDENT INFORMATION
+            }
+            students.append(new_student)
+            print(f"Student {name} added")
+            input("\npress 'Enter' to continue: ")
+        else:
+            print("Invalid input, please choose from 'q' or '0'")    
+
+
+
+        # new_student = {
+        # "name": name,
+        # "email": email,
+        # "age": age,
+        # "student_id": student_id,
+        # "grades": grades {} ???????????????? IS THIS THE WAY TO FIX? 
+        # }
+        # students.append(new_student)
+
+
+    # print("To add student please presse  ")
+    # print("Please enter all the information about student: 'name', 'email', 'age', 'student_id(5 numbers)', 'grades:('course and grade')('course and grade'))'") # {"Pythonprogrammering 1": 1, "Databasteknik": 4}}
+    # user_input = "":
+    #     if user_input
+
+
+def value_error(): # SHOULD I FIX A FUNCTION FOR ERRORHANDLING? TRY/EXPECT?
+    pass
 
 
 # Menu for adding students to students dictionary - UNDER CONSTRUCTION
@@ -117,8 +169,8 @@ def remove_student_menu():
     pass
 
 
-
 print("\nWelcome to the student portal")
+
 
 while True:
     # Print main menu (SHOWS AFTER SHOWING STUDENTS ---- FIX THIS)
@@ -136,10 +188,11 @@ while True:
         student_menu(students)
         
     elif user_choice == "1":
-        add_menu() # CREATE ADD MENU NEXT
+        add_menu(students)
 
 # NEXT: - Q TO QUIT PROGRAM (mainmenu) - 
 # FIX SO LIST STUDENTS DONT SHOW THE LAST STUDENT WHEN PRESSING AN INDEX THAT IS GREATER THAN THE DIC INDEX (USE <= and fix with try exept (IndexError: list index out of range)
+# 
 # except ValueError:
 #     print("Please enter a valid number
 #     continue
@@ -156,7 +209,7 @@ while True:
     #     break
 
 
-        # DONT REMOVE TO REMEBER
+        # DONT REMOVE - USEFUL TO REMEBER
 
         # print("Students in registry:")
         # for student in (students):
@@ -166,22 +219,22 @@ while True:
 
 
 
-# RIP THIS CODE - DIDN'T READ INSTRUCTIONS CLEAR  !!!!!!!! DO NOT REMOVE !!!!!!!!!!! 
-"""
-    if user_choice == "q":
-        return None # Returns to main loop [FIX MORE THERE!] --------- FIX SO IT DON'T RETURN NONE IN TERMINAL.. (HOW?)
+# RIP THIS CODE - DIDN'T READ INSTRUCTIONS CLEAR  !!!!!!!! DO NOT REMOVE !!!!!!!!!!! THIS IS NOT USEFULL ANYMORE?
 
-    if user_choice.isdigit(): # Checks if user input is between 0-9
-        index = int(user_choice) 
-        if 0 <= index < len(students): # Checks if user input is within the range of student list
-            student = students[index]
-            print(f"Viewing student: {student['name']}")
-            print(f"Email: {student['email']}")
-            print(f"Age: {student['age']}")
-            print(f"ID: {student['student_id']}")
-            for orientation, grade in student['grades'].items():
-                print(f"Oriantaion: {orientation}")
-        else:
-            print("Invalid student number")
-    else:
-        return None # Returns to main loop [FIX MORE THERE!]"""
+    # if user_choice == "q":
+    #     return None # Returns to main loop [FIX MORE THERE!] --------- FIX SO IT DON'T RETURN NONE IN TERMINAL.. (HOW?)
+
+    # if user_choice.isdigit(): # Checks if user input is between 0-9
+    #     index = int(user_choice) 
+    #     if 0 <= index < len(students): # Checks if user input is within the range of student list
+    #         student = students[index]
+    #         print(f"Viewing student: {student['name']}")
+    #         print(f"Email: {student['email']}")
+    #         print(f"Age: {student['age']}")
+    #         print(f"ID: {student['student_id']}")
+    #         for orientation, grade in student['grades'].items():
+    #             print(f"Oriantaion: {orientation}")
+    #     else:
+    #         print("Invalid student number")
+    # else:
+    #     return None # Returns to main loop [FIX MORE THERE!]
