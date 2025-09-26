@@ -5,6 +5,9 @@ students = [
     {"name": "Magdalena Andersson", "age": 50,  "email": "magdalena.andersson@yh.nackademin.se", "student_id": 11234, "grades": {"Pythonprogrammering 1": 1, "Webbramverk inom python": 5}},
 ]
 
+#students = dict(students, ) # Creates a new dictionary from students and new key-value pairs can now be added - is this right?
+
+
 # Main menu ~ Duuh.. 
 def main_menu():
     print(
@@ -22,50 +25,104 @@ Press [2] to remove a student from the registry.
 
 # Menu for looking up student information
 def student_menu(students):
-    print(
+    while True:
+        print(
 """
 --------------------------------------------------
 Student in registry:
 --------------------------------------------------
 """)
-    for i, student in enumerate(students): # Creates an index for the students
-        print(f"[{i}]: Name: {student['name']} - Student_ID: {student['student_id']}") # Prints out student name and ID, also shows their dictionary index
+        for i, student in enumerate(students): # Creates an index for the students
+            print(f"[{i}]: Name: {student['name']} - Student_ID: {student['student_id']}") # Prints out student name and ID, also shows their dictionary index
 
-    user_choice = input(
+        user_choice = input(
 """
 What would you like to do:
-Select student [number] to veiw student details.
+Select student [number] to veiw details.
 [q] Go back.
-""")
-    if user_choice == "q":
-        return None # Returns to main loop [FIX MORE THERE!]
-# <<<<<<<<<<<<<<<<<HOW TO CHANGE THIS SO IT ONLY SHOWS NAME/ID - BUILD WHILE LOOP HERE? MULTIPLE USERCHOICES INCOMING>>>>>>>>>>>>>>>>>>>>>>>>>
-    if user_choice.isdigit(): # Checks if user input is between 0-9
-        index = int(user_choice) 
-        if 0 <= index < len(students): # Checks if user input is within the range of student list
-            student = students[index]
-            print("Viewing student:")
-            print(f"Viewing student: {student['name']}")
-            print(f"ID: {student['student_id']}")
+""").lower()
+
+        if user_choice == "q":
+            print("Returning to main menu")
+            return None # Returns to main loop [FIX MORE THERE!]
+
+        if user_choice.isdigit(): # Checks if user input is between 0-9
+            index = int(user_choice) # Create variable and converts input to int
+            if 0 <= index < len(students): # Checks if user input is within the range of student list (THIS LISTS THE LAST STUDENT EVEN IF INDEX IS GREATER THAN DICT - FIX)
+                student = students[index] # Create variable to hold students index
+                student_sub_menu(students[index]) # Create submenu to make it this function cleaner | use index to allow user to pull out the specific student in the dictionary
+            else:
+                print("Invalid student number") # Basic error handling (FIX?)
         else:
-            print("Invalid student number")
-    else:
-        return None # Returns to main loop [FIX MORE THERE!]
+            print("Invalid output") # Basic error handling (FIX?)
+
+
+
+# Student submenu (allow user to make choices in here)
+def student_sub_menu(student):
+    while True:
+        print(
+f"""\nViewing student:
+Name: {student['name']}
+ID: {student['student_id']}
+
+Select choice:
+[q] Go back.
+[0] Show summary of grades.
+[1] List personal information.
+""")
+
+        choice = input("")
+        if choice == "q".lower():
+            break # Exits the while loop and returns to pre-submenu (MABY FIX THIS?)
+        elif choice == "0":
+            for course, grade in student['grades'].items(): # Itirate through grades in dictinoary, use items method to get the value for grades               
+                print(f"Course: {course} - Grades: {grade}")
+            input("\npress 'Enter' to continue: ") # Input used to allow user to press enter to continue
+        elif choice == "1":
+            print("Vewing personal information: ")
+            print(f"Name: {student['name']}")
+            print(f"ID: {student['student_id']}")
+            print(f"Email: {student['email']}")
+            print(f"Age: {student['age']}")
+            input("\npress 'Enter' to continue: ") # Input used to allow user to press enter to continue
+        else:
+            print("Invalid input - please select from the choices above") # Basic error handling (FIX?)
+
+
+
+
+    #while true loop
+    #show students
+    #show menu
+    #if statements
+    #elif
+    #else
+    #for loops
+    # ALL ABOVE USED? NEED ANYTHING ELSE? - YES 
+
+
+
 
 
 # Menu for adding students to students dictionary - UNDER CONSTRUCTION
-def add_menu():
-    pass
+# def add_menu():
+#     print("To add student please presse  ")
+#     print("Please enter all the information about student: 'name', 'email', 'age', 'student_id(5 numbers)', 'grades:('course and grade')('course and grade'))'") # {"Pythonprogrammering 1": 1, "Databasteknik": 4}}
+
+
 
 # Menu for adding students to students dictionary - UNDER CONSTRUCTION
 def remove_student_menu():
     pass
 
 
+
 print("\nWelcome to the student portal")
 
 while True:
     # Print main menu (SHOWS AFTER SHOWING STUDENTS ---- FIX THIS)
+    # MABY IF-STATEMENT WITH q TO QUIT?
     main_menu()   # Should it be here? 
     user_choice = input("Please select from the choices above: ")
 
@@ -78,18 +135,18 @@ while True:
     elif user_choice == "0":
         student_menu(students)
         
+    elif user_choice == "1":
+        add_menu() # CREATE ADD MENU NEXT
 
-        # DONT REMOVE TO REMEBER
-        # print("Students in registry:")
-        # for student in (students):
-        #     print(f"Name: {student['name']} Student_ID: {student['student_id']}")
+# NEXT: - Q TO QUIT PROGRAM (mainmenu) - 
+# FIX SO LIST STUDENTS DONT SHOW THE LAST STUDENT WHEN PRESSING AN INDEX THAT IS GREATER THAN THE DIC INDEX (USE <= and fix with try exept (IndexError: list index out of range)
+# except ValueError:
+#     print("Please enter a valid number
+#     continue
+# except IndexError:
+#     print(f"Invalid student number. Choose between 0 and {len(students)-1}.")
+#     continue
 
-
-
-
-
-    # elif user_choice == "1":
-    #     pass
 
     # elif user_choice == "2":
     #     pass
@@ -97,6 +154,15 @@ while True:
     # else:
     #     print("Program shutting down.")
     #     break
+
+
+        # DONT REMOVE TO REMEBER
+
+        # print("Students in registry:")
+        # for student in (students):
+        #     print(f"Name: {student['name']} Student_ID: {student['student_id']}")
+
+
 
 
 
